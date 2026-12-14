@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/isatimur/gardenplan-md/main/schema/gardenplan-md.schema.json",
+  "title": "Gardenplan garden",
+  "description": "Beds and plants. The engine draws a to-scale plan for each bed, a sowing calendar, a seed list and plant labels. It uses only the months and spacings given here.",
+  "type": "object",
+  "required": ["title", "plants", "beds"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 80, "description": "The name of the garden, such as a plot or a yard." },
+    "subtitle": { "type": "string", "maxLength": 120, "description": "A short line above each sheet title. Say here when the months are sample data." },
+    "hemisphere": { "enum": ["north", "south"], "default": "north", "description": "South starts the calendar in July, so a growing season stays in one piece." },
+    "unit": { "enum": ["m", "ft"], "default": "m", "description": "Bed sizes in metres or feet. Plant spacing is then in cm or inches." },
+    "grid": { "enum": ["none", "square-foot"], "default": "none", "description": "none: rows at plant spacing. square-foot: a grid of 1 ft (or 30 cm) squares." },
+    "plants": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 24,
+      "items": { "$ref": "#/$defs/plant" }
+    },
+    "beds": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": { "$ref": "#/$defs/bed" }
+    },
+    "theme": { "enum": ["herbarium", "blueprint", "almanac", "seedpacket", "chalk"], "default": "herbarium" },
+    "paper": { "enum": ["a4", "letter"], "default": "a4" },
+    "lang": {
+      "type": "string",
+      "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+      "default": "en",
+      "description": "BCP 47 language tag. It names the calendar months. Arabic, Hebrew, Persian and Urdu set the page right to left."
+    }
+  },
+  "$defs": {
+    "months": {
+      "description": "Months 1 to 12, as a list like [3,4,5] or a range like \"3-5\". A range may wrap: \"11-2\".",
+      "oneOf": [
+        { "type": "array", "minItems": 1, "maxItems": 12, "items": { "type": "integer", "minimum": 1, "maximum": 12 } },
+        { "type": "string", "pattern": "^\\s*\\d{1,2}\\s*-\\s*\\d{1,2}\\s*$" }
+      ]
+    },
+    "plant": {
+      "type": "object",
+      "required": ["name", "spacing"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 30, "description": "Unique in the document. Beds refer to a plant by this name." },
+        "spacing": { "type": "number", "exclusiveMinimum": 0, "description": "Space each plant owns, centre to centre: cm when unit is m, inches when unit is ft." },
+        "symbol": { "enum": ["lettuce", "herb", "carrot", "radish", "tomato", "marigold", "chives", "bean", "onion", "cabbage", "strawberry", "sprout"], "default": "sprout" },
+        "sow": { "$ref": "#/$defs/months" },
+        "plantOut": { "$ref": "#/$defs/months" },
+        "harvest": { "$ref": "#/$defs/months" },
+        "note": { "type": "string", "maxLength": 80 }
+      }
+    },
+    "bed": {
+      "type": "object",
+      "required": ["name", "plants"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "shape": { "enum": ["rect", "round"], "default": "rect" },
+        "length": { "type": "number", "exclusiveMinimum": 0, "description": "Rectangular bed, along the page. In the document's unit." },
+        "width": { "type": "number", "exclusiveMinimum": 0, "description": "Rectangular bed, across the page. In the document's unit." },
+        "diameter": { "type": "number", "exclusiveMinimum": 0, "description": "Round bed. In the document's unit." },
+        "plants": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "description": "What grows in the bed, in order. Rows stack across the bed; squares fill left to right, top to bottom.",
+          "items": {
+            "type": "object",
+            "required": ["plant"],
+            "additionalProperties": false,
+            "properties": {
+              "plant": { "type": "string", "description": "A name from the top-level plants." },
+              "rows": { "type": "integer", "minimum": 1, "description": "Rows at plant spacing. Use when grid is none." },
+              "squares": { "type": "integer", "minimum": 1, "description": "Squares of the grid. Use when grid is square-foot." }
+            }
+          }
+        },
+        "note": { "type": "string", "maxLength": 80, "description": "A line under the plant list of the bed's sheet." }
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/gardenplan-md/main/schema/gardenplan-md.schema.json",
+  "title": "Wattle Lane veg patch",
+  "subtitle": "Sample data: a southern-hemisphere year that starts in July. Swap in your own months.",
+  "hemisphere": "south",
+  "unit": "m",
+  "theme": "seedpacket",
+  "lang": "en",
+  "plants": [
+    { "name": "Tomato", "spacing": 50, "symbol": "tomato", "sow": "8-9", "plantOut": "10-11", "harvest": "1-3" },
+    { "name": "Basil", "spacing": 25, "symbol": "herb", "sow": "9-10", "plantOut": "10-11", "harvest": "12-3" },
+    { "name": "Lettuce", "spacing": 25, "symbol": "lettuce", "sow": "3-9", "harvest": "5-12" },
+    { "name": "Marigold", "spacing": 25, "symbol": "marigold", "sow": "9-10", "plantOut": "10-11", "harvest": "12-3" },
+    { "name": "Spring onion", "spacing": 10, "symbol": "onion", "sow": "8-2", "harvest": "10-4" }
+  ],
+  "beds": [
+    {
+      "name": "Sunny strip",
+      "length": 2.4,
+      "width": 1.1,
+      "plants": [
+        { "plant": "Tomato", "rows": 1 },
+        { "plant": "Basil", "rows": 1 },
+        { "plant": "Marigold", "rows": 1 }
+      ]
+    },
+    {
+      "name": "Salad bed",
+      "length": 2,
+      "width": 0.9,
+      "plants": [
+        { "plant": "Lettuce", "rows": 2 },
+        { "plant": "Spring onion", "rows": 2 }
+      ]
+    }
+  ]
+}

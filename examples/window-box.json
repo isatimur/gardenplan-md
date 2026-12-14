@@ -1,0 +1,35 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/gardenplan-md/main/schema/gardenplan-md.schema.json",
+  "title": "Kitchen window boxes",
+  "subtitle": "Sample data: two boxes in feet, rows at plant spacing. Swap in your own months.",
+  "hemisphere": "north",
+  "unit": "ft",
+  "theme": "blueprint",
+  "lang": "en",
+  "plants": [
+    { "name": "Lettuce", "spacing": 6, "symbol": "lettuce", "sow": "3-8", "harvest": "5-10" },
+    { "name": "Radish", "spacing": 3, "symbol": "radish", "sow": "3-9", "harvest": "4-10" },
+    { "name": "Basil", "spacing": 6, "symbol": "herb", "sow": "5-6", "plantOut": "6-7", "harvest": "7-9" },
+    { "name": "Chives", "spacing": 4, "symbol": "chives", "sow": "3-5", "harvest": "5-10" }
+  ],
+  "beds": [
+    {
+      "name": "Box one",
+      "length": 3,
+      "width": 1,
+      "plants": [
+        { "plant": "Lettuce", "rows": 1 },
+        { "plant": "Radish", "rows": 2 }
+      ]
+    },
+    {
+      "name": "Box two",
+      "length": 2.5,
+      "width": 1,
+      "plants": [
+        { "plant": "Basil", "rows": 1 },
+        { "plant": "Chives", "rows": 1 }
+      ]
+    }
+  ]
+}

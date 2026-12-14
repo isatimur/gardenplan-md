@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>gardenplan</title>
+  <rect width="64" height="64" rx="12" fill="#f7f0de"/>
+  <path d="M32 56C32 40 32 32 32 24" fill="none" stroke="#2a5527" stroke-width="4" stroke-linecap="round"/>
+  <path d="M32 32C20 32 10 24 8 12C22 12 32 18 32 32Z" fill="#4a8a3e" stroke="#2a5527" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M32 26C32 16 40 8 56 8C56 20 48 28 32 26Z" fill="#7bb15a" stroke="#2a5527" stroke-width="3" stroke-linejoin="round"/>
+</svg>

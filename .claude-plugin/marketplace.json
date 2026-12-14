@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
+  "name": "gardenplan-md",
+  "owner": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "description": "Give your agent your beds and plants, get a planting plan and sowing calendar. Install via /plugin marketplace add isatimur/gardenplan-md or npx skills add isatimur/gardenplan-md.",
+  "plugins": [
+    {
+      "name": "gardenplan-md",
+      "source": "./",
+      "description": "gardenplan-md skill: beds and plants → JSON → validate → theme previews → one print-ready HTML file.",
+      "homepage": "https://isatimur.github.io/gardenplan-md/",
+      "license": "MIT",
+      "keywords": ["garden", "planting-plan", "html", "pdf", "agent-skill"]
+    }
+  ]
+}

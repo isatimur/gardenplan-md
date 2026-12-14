@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gardenplan · Give your agent your beds and plants, get a planting plan and sowing calendar.</title>
+<meta name="description" content="Give your agent your beds and plants, get a planting plan and sowing calendar. An open-source agent skill and zero-dependency Node CLI.">
+<link rel="canonical" href="https://isatimur.github.io/gardenplan-md/">
+<meta name="theme-color" content="#f7f0de">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gardenplan">
+<meta property="og:description" content="Give your agent your beds and plants, get a planting plan and sowing calendar.">
+<meta property="og:url" content="https://isatimur.github.io/gardenplan-md/">
+<meta property="og:image" content="https://isatimur.github.io/gardenplan-md/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Gardenplan: Give your agent your beds and plants, get a planting plan and sowing calendar.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="wordmark" href="./" aria-label="Gardenplan home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 58C32 40 32 30 32 22" fill="none" stroke="#2a5527" stroke-width="4" stroke-linecap="round"/><path d="M32 30C20 30 10 22 8 10C22 10 32 16 32 30Z" fill="#4a8a3e" stroke="#2a5527" stroke-width="3" stroke-linejoin="round"/><path d="M32 24C32 14 40 6 56 6C56 18 48 26 32 24Z" fill="#7bb15a" stroke="#2a5527" stroke-width="3" stroke-linejoin="round"/></svg>
+      gardenplan
+    </a>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#themes">Themes</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="#examples">Examples</a></li>
+        <li><a href="https://github.com/isatimur/gardenplan-md">GitHub</a></li>
+        <li><a class="nav-btn" href="examples/front-bed-herbarium.html">View the plan</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="hero-art">
+      <svg class="leaf leaf-a" viewBox="0 0 100 100" aria-hidden="true"><use href="symbols.svg#gp-herb"/></svg>
+      <svg class="leaf leaf-b" viewBox="0 0 100 100" aria-hidden="true"><use href="symbols.svg#gp-cabbage"/></svg>
+      <a class="hero-sheet" href="examples/front-bed-herbarium.html"><img src="shots/herbarium.jpg" width="1684" height="1191" alt="A printed garden plan: an eight by four foot bed on a one-foot grid, each square planted with lettuce, basil, carrot, radish, tomato, marigold or chives, beside a plant legend"></a>
+      <div class="packet packet-a" aria-hidden="true"><b>Lettuce</b><svg viewBox="0 0 100 100"><use href="symbols.svg#gp-lettuce"/></svg></div>
+      <div class="packet packet-b" aria-hidden="true"><b>Carrot</b><svg viewBox="0 0 100 100"><use href="symbols.svg#gp-carrot"/></svg></div>
+    </div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1>gardenplan</h1>
+        <p class="lede">Give your agent your beds and plants, get a planting plan and sowing calendar.</p>
+        <span class="rule" aria-hidden="true"></span>
+        <p class="sub">An open-source agent skill. Zero-dependency CLI.</p>
+        <div class="cta">
+          <a class="btn" href="#install">Install the skill</a>
+          <a class="btn btn-quiet" href="https://github.com/isatimur/gardenplan-md">Read the source</a>
+        </div>
+        <p class="one-liner"><code>npx skills add isatimur/gardenplan-md</code></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">Three steps from beds to bench</h2>
+      <ol class="steps">
+        <li><b>Tell your agent.</b><span>List your beds, their size and the plants you want. Add the months from your seed packets.</span></li>
+        <li><b>It writes and checks a file.</b><span>The agent writes a small JSON file. The engine checks that every plant fits its bed, with room to grow.</span></li>
+        <li><b>Print the plan.</b><span>One HTML page per bed, a sowing calendar, a seed list and labels to cut out. Print it or save it as PDF.</span></li>
+      </ol>
+      <blockquote class="ask">“Plan my 4 by 8 ft front bed on a square-foot grid. Lettuce, basil, carrots, radishes, tomatoes, marigolds and chives.”</blockquote>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="pieces-title">
+    <div class="wrap">
+      <h2 id="pieces-title">One file, four kinds of sheet</h2>
+      <p class="section-lede">Every picture on this page is real output from the engine. Plants never overlap, and the scale bar is exact.</p>
+      <div class="plan-pieces">
+        <figure class="piece"><a href="examples/front-bed-herbarium.html"><img src="shots/calendar.jpg" width="1684" height="1191" loading="lazy" alt="A sowing calendar: for each plant, bars for sowing, planting out and harvest across twelve months"></a><figcaption><b>Sowing calendar</b>Sow, plant out and harvest, month by month. The months are the ones you give.</figcaption></figure>
+        <figure class="piece"><a href="examples/front-bed-herbarium.html"><img src="shots/seeds.jpg" width="1684" height="1191" loading="lazy" alt="A seed list: each plant with its count across all beds, spacing and months"></a><figcaption><b>Seed list</b>How many of each plant you need, counted from the plan.</figcaption></figure>
+        <figure class="piece"><a href="examples/front-bed-herbarium.html"><img src="shots/labels.jpg" width="1684" height="1191" loading="lazy" alt="Plant labels to cut out: a symbol, the name, spacing and months on each"></a><figcaption><b>Plant labels</b>Cut along the dashed lines. Punch the hole, tie on a string.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="themes" aria-labelledby="themes-title">
+    <div class="wrap">
+      <h2 id="themes-title">Five themes</h2>
+      <p class="section-lede">Each theme has its own type, palette and layout. Open one to see the whole plan.</p>
+      <div class="themes">
+        <figure><a href="examples/front-bed-herbarium.html"><img src="shots/herbarium.jpg" width="1684" height="1191" loading="lazy" alt="Herbarium theme: cream paper and a forest-green serif"></a><figcaption><b>herbarium</b>Cream paper and forest-green serif. A botanist’s plate. The default.</figcaption></figure>
+        <figure><a href="examples/front-bed-blueprint.html"><img src="shots/blueprint.jpg" width="1684" height="1191" loading="lazy" alt="Blueprint theme: white lines on cyanotype blue with a drafting grid"></a><figcaption><b>blueprint</b>Cyanotype blue, drafting grid, condensed capitals.</figcaption></figure>
+        <figure><a href="examples/front-bed-almanac.html"><img src="shots/almanac.jpg" width="1684" height="1191" loading="lazy" alt="Almanac theme: ivory paper, oxblood rules and a high-contrast serif"></a><figcaption><b>almanac</b>Ivory stock, oxblood rules, a high-contrast serif.</figcaption></figure>
+        <figure><a href="examples/front-bed-seedpacket.html"><img src="shots/seedpacket.jpg" width="1684" height="1191" loading="lazy" alt="Seed packet theme: a teal frame with mustard bars and a chunky display serif"></a><figcaption><b>seedpacket</b>Teal frame, mustard bars, a chunky display serif.</figcaption></figure>
+        <figure><a href="examples/front-bed-chalk.html"><img src="shots/chalk.jpg" width="1684" height="1191" loading="lazy" alt="Chalkboard theme: a slate board in a wooden frame with hand-lettered headings"></a><figcaption><b>chalk</b>Slate board in a wooden frame, hand-lettered headings.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="examples" class="band" aria-labelledby="examples-title">
+    <div class="wrap">
+      <h2 id="examples-title">Examples</h2>
+      <p class="section-lede">Five sample gardens, with invented plots. The months are sample data. Swap in your own.</p>
+      <div class="examples">
+        <figure><a href="examples/front-bed-herbarium.html"><img src="shots/ex-front-bed.jpg" width="1684" height="1191" loading="lazy" alt="Front bed: a square-foot plan in feet"></a><figcaption><b>Front bed</b>A 4 × 8 ft square-foot grid. Sixteen plants in a square for carrots.</figcaption></figure>
+        <figure><a href="examples/allotment-almanac.html"><img src="shots/ex-allotment.jpg" width="1684" height="1191" loading="lazy" alt="Allotment: a rectangular brassica bed planted in two rows"></a><figcaption><b>Allotment</b>Four beds in metres, including a round herb circle.</figcaption></figure>
+        <figure><a href="examples/southern-plot-seedpacket.html"><img src="shots/ex-southern-plot.jpg" width="1684" height="1191" loading="lazy" alt="Southern plot: a sunny strip with tomato, basil and marigold rows"></a><figcaption><b>Southern plot</b>A southern-hemisphere year that starts in July.</figcaption></figure>
+        <figure><a href="examples/window-box-blueprint.html"><img src="shots/ex-window-box.jpg" width="1684" height="1191" loading="lazy" alt="Window box: lettuce and radish rows in a three foot box"></a><figcaption><b>Window boxes</b>Two small boxes in feet, rows at plant spacing.</figcaption></figure>
+        <figure><a href="examples/roof-garden-ar-chalk.html"><img src="shots/ex-roof-garden-ar.jpg" width="1684" height="1191" loading="lazy" alt="Roof garden: a right-to-left Arabic plan with a square-foot grid"></a><figcaption><b>Roof garden</b>Arabic names and month names, laid out right to left.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">Install</h2>
+      <div class="install">
+        <div>
+          <h3>Claude Code plugin</h3>
+          <pre><code>/plugin marketplace add isatimur/gardenplan-md
+/plugin install gardenplan-md@gardenplan-md</code></pre>
+        </div>
+        <div>
+          <h3>Any agent, via skills.sh</h3>
+          <pre><code>npx skills add isatimur/gardenplan-md</code></pre>
+        </div>
+        <div>
+          <h3>Command line</h3>
+          <pre><code>npx github:isatimur/gardenplan-md render garden.json --out garden.html</code></pre>
+        </div>
+      </div>
+      <p class="note">Node 20 or newer. Nothing else to install.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p class="wordmark">gardenplan</p>
+    <p>Open source under the MIT licence. <a href="https://github.com/isatimur/gardenplan-md">Source on GitHub</a>.</p>
+    <p>More agent skills: <a href="https://github.com/isatimur/presentation-md">presentation-md</a>, <a href="https://github.com/isatimur/menu-md">menu-md</a>, <a href="https://github.com/isatimur/invoice-md">invoice-md</a>, <a href="https://github.com/isatimur/certificate-md">certificate-md</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

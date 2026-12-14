@@ -1,0 +1,64 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/gardenplan-md/main/schema/gardenplan-md.schema.json",
+  "title": "Fernhill allotment, plot 14",
+  "subtitle": "Sample data: three beds in metres. Swap in your own months.",
+  "hemisphere": "north",
+  "unit": "m",
+  "theme": "almanac",
+  "lang": "en",
+  "plants": [
+    { "name": "Cabbage", "spacing": 45, "symbol": "cabbage", "sow": "3-4", "plantOut": "5-6", "harvest": "8-10" },
+    { "name": "Kale", "spacing": 45, "symbol": "sprout", "sow": "4-5", "plantOut": "6-7", "harvest": "10-12" },
+    { "name": "Carrot", "spacing": 8, "symbol": "carrot", "sow": "4-7", "harvest": "7-10" },
+    { "name": "Beetroot", "spacing": 12, "symbol": "radish", "sow": "4-6", "harvest": "7-10" },
+    { "name": "Onion", "spacing": 10, "symbol": "onion", "sow": "3-4", "plantOut": "4-5", "harvest": "8-9" },
+    { "name": "Runner bean", "spacing": 20, "symbol": "bean", "sow": "5-6", "plantOut": "6-6", "harvest": "7-10" },
+    { "name": "Strawberry", "spacing": 30, "symbol": "strawberry", "plantOut": "8-9", "harvest": "6-7" },
+    { "name": "Chives", "spacing": 15, "symbol": "chives", "sow": "3-5", "harvest": "5-10" },
+    { "name": "Parsley", "spacing": 25, "symbol": "herb", "sow": "3-6", "harvest": "6-11" },
+    { "name": "Thyme", "spacing": 20, "symbol": "sprout", "plantOut": "4-6", "harvest": "5-10" },
+    { "name": "Marigold", "spacing": 20, "symbol": "marigold", "sow": "4-5", "plantOut": "5-6", "harvest": "6-9" }
+  ],
+  "beds": [
+    {
+      "name": "Brassica bed",
+      "length": 3,
+      "width": 1.2,
+      "plants": [
+        { "plant": "Cabbage", "rows": 1 },
+        { "plant": "Kale", "rows": 1 }
+      ]
+    },
+    {
+      "name": "Root bed",
+      "length": 3,
+      "width": 1.2,
+      "note": "Beans on the sunny end give the onions some shade.",
+      "plants": [
+        { "plant": "Carrot", "rows": 3 },
+        { "plant": "Beetroot", "rows": 2 },
+        { "plant": "Onion", "rows": 3 }
+      ]
+    },
+    {
+      "name": "Herb circle",
+      "shape": "round",
+      "diameter": 1.5,
+      "plants": [
+        { "plant": "Chives", "rows": 1 },
+        { "plant": "Thyme", "rows": 1 },
+        { "plant": "Parsley", "rows": 1 },
+        { "plant": "Marigold", "rows": 1 }
+      ]
+    },
+    {
+      "name": "Berry strip",
+      "length": 2.4,
+      "width": 0.6,
+      "plants": [
+        { "plant": "Strawberry", "rows": 1 },
+        { "plant": "Runner bean", "rows": 1 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/gardenplan-md/main/schema/gardenplan-md.schema.json",
+  "title": "حديقة السطح",
+  "subtitle": "بيانات تجريبية: حوض مربع بنظام المربعات. عدّل الأشهر لمناخك.",
+  "hemisphere": "north",
+  "unit": "m",
+  "grid": "square-foot",
+  "theme": "chalk",
+  "lang": "ar",
+  "plants": [
+    { "name": "خس", "spacing": 15, "symbol": "lettuce", "sow": "9-11", "harvest": "11-3" },
+    { "name": "نعناع", "spacing": 30, "symbol": "herb", "plantOut": "3-4", "harvest": "4-10" },
+    { "name": "طماطم", "spacing": 45, "symbol": "tomato", "sow": "1-2", "plantOut": "3-4", "harvest": "5-7" },
+    { "name": "جزر", "spacing": 7.5, "symbol": "carrot", "sow": "9-11", "harvest": "12-3" }
+  ],
+  "beds": [
+    {
+      "name": "الحوض الكبير",
+      "length": 1.2,
+      "width": 0.9,
+      "plants": [
+        { "plant": "خس", "squares": 4 },
+        { "plant": "نعناع", "squares": 2 },
+        { "plant": "طماطم", "squares": 3 },
+        { "plant": "جزر", "squares": 3 }
+      ]
+    }
+  ]
+}
